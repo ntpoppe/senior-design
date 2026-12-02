@@ -49,7 +49,7 @@ These come from our Week 4 user stories (`Documents/User_Stories.md`).
 | Forced move | A move where only one legal move was possible. We analyze these but don't score them. |
 | Engine best move | The move Stockfish would have played in the position. |
 | Model version | One trained model. Only one version is active at a time. |
-| Import | One request to bring games in, either from Lichess or a PGN file. An import is running, interrupted, or done. |
+| Import | One request to bring games in, either from Lichess or a PGN file. An import is running, interrupted, failed, or done. An import fails when none of its games are valid. |
 | Interrupted import | An import that stopped early, for example from a rate limit or a crash. Saved games are kept, and resuming only fetches older games. |
 | Time control | How fast the game was: bullet, blitz, rapid, or classical. |
 | Fallback value | A flagged value we fill in when a PGN game is missing clock times or ratings. |

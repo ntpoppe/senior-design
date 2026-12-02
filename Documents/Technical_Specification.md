@@ -16,6 +16,7 @@ This document describes how we plan to build the system. It is based on version 
 | 1.1 | 10/30/26 | Changes from our advisor review. The Model row of the technology stack now says we will compare linear regression against other model types. Updated to match Requirements Document 1.1. | Braden Hayes |
 | 1.2 | 12/1/26 | Rewrote the traceability matrix to use test-plan sub-case IDs, added NFR-10, and remapped CON-01 through CON-06 to their actual test cases. | Braden Hayes, Nate Poppe |
 | 1.3 | 12/1/26 | Section 3.1 now uses the full component names from D2 and the task list. File paths updated to the renamed repository folders. | Nate Poppe |
+| 1.4 | 12/1/26 | Added the failed import status to match D2 Figure 2. | Nate Poppe |
 
 ## 2. Architecture Summary
 
@@ -78,7 +79,7 @@ All endpoints start with `/v1` and use JSON, except the PGN upload. The player i
 ### 3.3 Message Formats
 
 ```text
-ImportJob   { job_id, source: "lichess" | "pgn", status: "running" | "interrupted" | "done",
+ImportJob   { job_id, source: "lichess" | "pgn", status: "running" | "interrupted" | "failed" | "done",
               imported_n, target_n, analyzed_n, message }
 
 GameMoves   { game_id, model_version,
@@ -89,6 +90,18 @@ GameMoves   { game_id, model_version,
 FeatureRow  { move_id, features: { name: value, ... },
               flags: { clock_available, rating_available, time_control_known } }
 ```
+
+The import states in D2 Figure 2 map to the stored `status` values like this:
+
+| Figure 2 state | Stored status | Notes |
+|---|---|---|
+| Requested | Not stored | The request is still being checked. |
+| Rejected | Not stored | No job is created and the API returns a 4xx error. |
+| Importing | running | |
+| Analyzing | running | The job stays running while Stockfish and the model work. |
+| Interrupted | interrupted | Saved games are kept and the player can resume. |
+| Failed | failed | The import found no valid games, so there is nothing to import. The player has to start a new import. It cannot be resumed. |
+| Done | done | |
 
 Braden will choose the feature names once the model type is decided (OQ-03). Each model version stores the feature list it expects, and every batch is checked against it.
 
