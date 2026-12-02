@@ -149,7 +149,7 @@ The plan passes when all 51 cases pass. The timing tests must pass in 3 of 3 run
 
 **Project checklist**
 
-- [ ] All 49 cases pass and the results are recorded.
+- [ ] All 51 cases pass and the results are recorded.
 - [ ] The install steps, test plan, and traceability matrix are up to date.
 - [ ] Both team members have reviewed the open issues and signed off.
 
