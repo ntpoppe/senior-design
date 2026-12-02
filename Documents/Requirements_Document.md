@@ -14,6 +14,7 @@ CS5001 Senior Design
 | 1.0 | 10/30/26 | Added REQ-19 because CON-03 had no requirement behind it. No design changes since the Week 7 review. Peer review changes PR-01 and PR-02 are REQ-16 and REQ-17. | Braden Hayes |
 | 1.1 | 10/30/26 | Changes from our advisor review. Updated OQ-03 to compare linear regression against other model types. | Braden Hayes |
 | 1.2 | 12/1/26 | Added NFR-10 for the approved model-comparison target. | Braden Hayes, Nate Poppe |
+| 1.3 | 12/1/26 | File paths updated to the renamed repository folders. | Nate Poppe |
 
 ## 2. Purpose and Scope
 
@@ -25,7 +26,7 @@ The Won't list in Section 7 covers what we aren't doing. Most importantly, the s
 
 ## 3. Stakeholders and User Goals
 
-These come from our Week 4 user stories (`documents/user-stories.md`).
+These come from our Week 4 user stories (`Documents/User_Stories.md`).
 
 | Stakeholder | Type | Goal | Story |
 |---|---|---|---|
@@ -124,7 +125,7 @@ Won't (this release):
 
 ## 8. Inherited Constraints
 
-CON-01 through CON-04 come from our Week 3 constraints essay (`documents/design-constraints-essay.md`). CON-05 and CON-06 come from the outside services and libraries we picked in D0 and D1. The Technical Specification explains what each one rules out or forces.
+CON-01 through CON-04 come from our Week 3 constraints essay (`Documents/Design_Constraints_Essay.md`). CON-05 and CON-06 come from the outside services and libraries we picked in D0 and D1. The Technical Specification explains what each one rules out or forces.
 
 | ID | Type | Constraint |
 |---|---|---|

@@ -59,7 +59,7 @@ These are the tools named in our design. Versions are not chosen yet. We will re
 
 | Dependency/data | Version | SPDX license | Type | Obligation |
 |---|---|---|---|---|
-| React | TBD | MIT | Permissive | Keep copyright and license notice. |
+| Angular | TBD | MIT | Permissive | Keep copyright and license notice. |
 | TypeScript | TBD | Apache-2.0 | Permissive | Keep license/notices and identify modifications. |
 | Python | TBD | PSF-2.0 | Permissive | Keep Python and bundled third-party notices. |
 | FastAPI | TBD | MIT | Permissive | Keep copyright and license notice. |
@@ -80,7 +80,7 @@ We plan to release our code under GPL-3.0-or-later to work with python-chess and
 
 Sources are also listed in `NOTICE.md`. No adapted application code or separate app asset bundle was found in the repository. We will add credits for any code, icons, or images we use.
 
-- React contributors: https://github.com/facebook/react (MIT).
+- Angular contributors: https://github.com/angular/angular (MIT).
 - Microsoft/TypeScript contributors: https://github.com/microsoft/TypeScript (Apache-2.0).
 - Python Software Foundation: https://docs.python.org/3/license.html (PSF-2.0 and bundled notices).
 - FastAPI contributors: https://github.com/fastapi/fastapi (MIT).

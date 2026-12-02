@@ -15,12 +15,13 @@ This document describes how we plan to build the system. It is based on version 
 | 1.0 | 10/30/26 | Added the "estimated blunder risk" label to the Replay page for REQ-19 and CON-03. | Braden Hayes |
 | 1.1 | 10/30/26 | Changes from our advisor review. The Model row of the technology stack now says we will compare linear regression against other model types. Updated to match Requirements Document 1.1. | Braden Hayes |
 | 1.2 | 12/1/26 | Rewrote the traceability matrix to use test-plan sub-case IDs, added NFR-10, and remapped CON-01 through CON-06 to their actual test cases. | Braden Hayes, Nate Poppe |
+| 1.3 | 12/1/26 | Section 3.1 now uses the full component names from D2 and the task list. File paths updated to the renamed repository folders. | Nate Poppe |
 
 ## 2. Architecture Summary
 
-Our system is a client-server application with a processing pipeline on the backend, as chosen in D0. The block diagram is in Section 2 of `documents/d0/d0-high-level-design.pdf`. It has six components:
+Our system is a client-server application with a processing pipeline on the backend, as chosen in D0. The block diagram is in Section 2 of `Documents/D0/D0_High_Level_Design.pdf`. It has six components:
 
-- User Interface (Nate): a React and TypeScript website with Sign In, Import, Games, Replay, and Patterns pages. It only talks to our API.
+- User Interface (Nate): an Angular and TypeScript website with Sign In, Import, Games, Replay, and Patterns pages. It only talks to our API.
 - Game Import and Validation (Nate): gets games from Lichess or a PGN file, throws out unfinished or broken games, and handles resuming (D1 algorithm A1).
 - Game and Results Storage (Nate): a PostgreSQL database for players, imports, games, moves, engine results, model versions, scores, and risk factors.
 - Chess Feature Extraction (Braden): runs Stockfish over the player's moves at a fixed depth (D1 algorithm A2) and builds the model's features.
@@ -31,7 +32,7 @@ D2 also added Lichess sign-in, a settings file checked at startup, and logging. 
 
 Everything runs on one computer with Docker Compose and three containers: the website, the FastAPI backend (which also runs Stockfish, the model, and the background job queue), and PostgreSQL. We don't use cloud services or a separate queue service (CON-01, and the D0 decision against microservices).
 
-The data flow follows the D0 data-flow diagram and D2 Figures 2 and 3 (`documents/d2/d2-detailed-design.pdf`). The player signs in and starts an import. The backend checks the request, creates an import job, and works on it in the background. It pulls finished games newest first and saves each game with its moves in one transaction. Stockfish analyzes the position before each of the player's moves, the model scores them, and the explainer picks the risk factors, which are saved with the score. The Import page checks progress every second, and once the import is done the player can open the Games, Replay, and Patterns pages.
+The data flow follows the D0 data-flow diagram and D2 Figures 2 and 3 (`Documents/D2/D2_Detailed_Design.pdf`). The player signs in and starts an import. The backend checks the request, creates an import job, and works on it in the background. It pulls finished games newest first and saves each game with its moves in one transaction. Stockfish analyzes the position before each of the player's moves, the model scores them, and the explainer picks the risk factors, which are saved with the score. The Import page checks progress every second, and once the import is done the player can open the Games, Replay, and Patterns pages.
 
 ## 3. Interfaces and Data Formats
 
@@ -41,15 +42,15 @@ These are the D0 interfaces with the changes we made in D2.
 
 | ID | Between | Data | Format and protocol | Error behavior |
 |---|---|---|---|---|
-| I1 | UI to Import | Import request or PGN file | JSON over HTTPS, file upload for PGN | 422 for bad input, 409 if an import is already running, 503 if the engine or model is down |
-| I2 | Lichess to Import | Games, newest first | NDJSON over HTTPS | A 429 or dropped connection marks the import interrupted and keeps saved games |
-| I3 | Import to Storage | One checked game and its moves | Database rows, one transaction per game | Duplicates are skipped by the unique index (EC-07). Database down marks the import interrupted (EC-09). |
-| I4 | Storage to Feature Extraction | Player's moves with position, clock, and game info | In-process Python call | Missing info uses the PR-02 fallbacks and is flagged |
-| I5 | Feature Extraction and Stockfish | Position in, best move and evaluations out | UCI over stdin/stdout | Crash or timeout restarts the engine and retries once, then marks the move failed (NFR-08) |
-| I6 | Feature Extraction to Model | One feature row per move | Python call, FeatureRow format | Features that don't match the model's list get the batch refused and logged (EC-16) |
-| I7 | Model to Explanation | Scores and feature contributions | Python call | No contributions means rule-based factors (EC-21). A failed move gets an empty score (EC-14). |
-| I8 | Explanation to Storage | One score and up to 3 factors | Database rows, one transaction | A failed write is retried once, then the game is marked partial |
-| I9 | Storage to UI | Games, moves, patterns, progress | JSON over HTTPS | Incomplete results show a status message. Another player's data returns 404 (NFR-02). |
+| I1 | User Interface to Game Import and Validation | Import request or PGN file | JSON over HTTPS, file upload for PGN | 422 for bad input, 409 if an import is already running, 503 if the engine or model is down |
+| I2 | Lichess to Game Import and Validation | Games, newest first | NDJSON over HTTPS | A 429 or dropped connection marks the import interrupted and keeps saved games |
+| I3 | Game Import and Validation to Game and Results Storage | One checked game and its moves | Database rows, one transaction per game | Duplicates are skipped by the unique index (EC-07). Database down marks the import interrupted (EC-09). |
+| I4 | Game and Results Storage to Chess Feature Extraction | Player's moves with position, clock, and game info | In-process Python call | Missing info uses the PR-02 fallbacks and is flagged |
+| I5 | Chess Feature Extraction and Stockfish | Position in, best move and evaluations out | UCI over stdin/stdout | Crash or timeout restarts the engine and retries once, then marks the move failed (NFR-08) |
+| I6 | Chess Feature Extraction to Blunder-Risk Model | One feature row per move | Python call, FeatureRow format | Features that don't match the model's list get the batch refused and logged (EC-16) |
+| I7 | Blunder-Risk Model to Risk Explanation and Analytics | Scores and feature contributions | Python call | No contributions means rule-based factors (EC-21). A failed move gets an empty score (EC-14). |
+| I8 | Risk Explanation and Analytics to Game and Results Storage | One score and up to 3 factors | Database rows, one transaction | A failed write is retried once, then the game is marked partial |
+| I9 | Game and Results Storage to User Interface | Games, moves, patterns, progress | JSON over HTTPS | Incomplete results show a status message. Another player's data returns 404 (NFR-02). |
 
 ### 3.2 API Endpoints
 
@@ -93,7 +94,7 @@ Braden will choose the feature names once the model type is decided (OQ-03). Eac
 
 ### 3.4 Database Schema
 
-This is our D1 data model (`documents/d1/d1-data-model.drawio`) with the D2 Figure 4 additions and the new ImportJob columns.
+This is our D1 data model (`Documents/D1/D1_Data_Model.drawio`) with the D2 Figure 4 additions and the new ImportJob columns.
 
 | Table | Columns | Keys and rules |
 |---|---|---|
@@ -127,7 +128,7 @@ An import keeps the model version it started with (EC-15). Comparing a new versi
 
 | Layer | Choice | Why |
 |---|---|---|
-| Frontend | React and TypeScript | Interactive replay board and live progress (REQ-06, REQ-10, REQ-11) |
+| Frontend | Angular and TypeScript | Interactive replay board and live progress (REQ-06, REQ-10, REQ-11) |
 | Backend | Python, FastAPI, Pydantic | Input checks that name the bad field (REQ-02). Same language as the model (CON-01). |
 | Sign-in | Lichess OAuth with signed cookies | No passwords to store (REQ-01, NFR-06) |
 | Database | PostgreSQL with SQLAlchemy and Alembic | Unique keys enforce no duplicates and version-linked scores (REQ-07, REQ-13) |
@@ -179,7 +180,7 @@ An import keeps the model version it started with (EC-15). Comparing a new versi
 | NFR-07 | First-time user task | D2 UI pages | Designed | TC-26 |
 | NFR-08 | Engine failure isolated | D0 I5; EC-13; D2 Figure 3 | Designed | TC-27 |
 | NFR-09 | Error logging | D2 Logging; EC-34, EC-37 | Designed | TC-28 |
-| NFR-10 | Approved model-comparison target | Model evaluation on held-out games | Designed | TC-35 |
+| NFR-10 | Approved model-comparison target | Blunder-Risk Model; model evaluation on held-out games | Designed | TC-35 |
 | CON-01 | No budget | D0 decision log | Designed | TC-22 |
 | CON-02 | Finished games only | D0 data flow; D1 A1 | Designed | TC-04-B |
 | CON-03 | Score is a probability | D0 decision log; Replay label | Planned | TC-19 |
