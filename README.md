@@ -257,7 +257,7 @@ These are the outside sources the repo cites or uses. We haven't cited any paper
 ### 10.2 Repository Links
 
 - Project repository: https://github.com/ntpoppe/senior-design
-- Design notebooks: [notebooks/](notebooks/)
+- Design notebooks: [Notebooks/](Notebooks/)
 - Team contract: [Team_Contract.md](Documents/Team_Contract.md)
 
 ### 10.3 Evidence of Effort
