@@ -4,7 +4,7 @@ Braden Hayes, Nate Poppe
 
 CS5001 Senior Design
 
-This document describes how we plan to build the system. It is based on version 1.1 of our Requirements Document (`Requirements_Document.md`), and all the REQ, NFR, and CON IDs used here are defined there.
+This document describes how we plan to build the system. It is based on version 1.4 of our Requirements Document (`Requirements_Document.md`), and all the REQ, NFR, and CON IDs used here are defined there.
 
 ## 1. Version and Change Log
 
@@ -17,6 +17,7 @@ This document describes how we plan to build the system. It is based on version 
 | 1.2 | 12/1/26 | Rewrote the traceability matrix to use test-plan sub-case IDs, added NFR-10, and remapped CON-01 through CON-06 to their actual test cases. | Braden Hayes, Nate Poppe |
 | 1.3 | 12/1/26 | Section 3.1 now uses the full component names from D2 and the task list. File paths updated to the renamed repository folders. | Nate Poppe |
 | 1.4 | 12/1/26 | Added the failed import status to match D2 Figure 2. | Nate Poppe |
+| 1.5 | 12/1/26 | Updated to match Requirements Document 1.4. Renamed the NFR-10 matrix row to "Model beats baseline" to match the README. A PGN file with no usable games now ends as failed, matching D1. | Nate Poppe |
 
 ## 2. Architecture Summary
 
@@ -100,7 +101,7 @@ The import states in D2 Figure 2 map to the stored `status` values like this:
 | Importing | running | |
 | Analyzing | running | The job stays running while Stockfish and the model work. |
 | Interrupted | interrupted | Saved games are kept and the player can resume. |
-| Failed | failed | The import found no valid games, so there is nothing to import. The player has to start a new import. It cannot be resumed. |
+| Failed | failed | The import found no valid games, from Lichess or a PGN file, so there is nothing to import. The player has to start a new import. It cannot be resumed. |
 | Done | done | |
 
 Braden will choose the feature names once the model type is decided (OQ-03). Each model version stores the feature list it expects, and every batch is checked against it.
@@ -193,7 +194,7 @@ An import keeps the model version it started with (EC-15). Comparing a new versi
 | NFR-07 | First-time user task | D2 UI pages | Designed | TC-26 |
 | NFR-08 | Engine failure isolated | D0 I5; EC-13; D2 Figure 3 | Designed | TC-27 |
 | NFR-09 | Error logging | D2 Logging; EC-34, EC-37 | Designed | TC-28 |
-| NFR-10 | Approved model-comparison target | Blunder-Risk Model; model evaluation on held-out games | Designed | TC-35 |
+| NFR-10 | Model beats baseline | Blunder-Risk Model; model evaluation on held-out games | Designed | TC-35 |
 | CON-01 | No budget | D0 decision log | Designed | TC-22 |
 | CON-02 | Finished games only | D0 data flow; D1 A1 | Designed | TC-04-B |
 | CON-03 | Score is a probability | D0 decision log; Replay label | Planned | TC-19 |

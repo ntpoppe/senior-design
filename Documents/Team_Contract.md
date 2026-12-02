@@ -25,7 +25,7 @@
 **ML Lead**
 
 * Braden Hayes
-* Owns model design, training pipeline, and the live risk-scoring system
+* Owns model design, training pipeline, and the risk-scoring system
 
 **QA Lead**
 

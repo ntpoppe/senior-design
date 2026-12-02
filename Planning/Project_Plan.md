@@ -1,6 +1,6 @@
-# Chess Blunder Predictor — Project Plan
+# Chess Blunder-Risk Analyzer: Project Plan
 
-**Braden Hayes and Nate Poppe** · Baseline Oct 28, 2026
+**Braden Hayes and Nate Poppe**
 
 Assignments #5 and #6. Scope follows final Designs D0–D2: completed games only (the older project description's live-scoring wording is reconciled in C9). Fall 2026 covers design deliverables; implementation runs Jan 11–Apr 23, 2027.
 
@@ -47,15 +47,15 @@ C = course deliverable, F/S = internal milestone. Canvas dates are due dates; C1
 | C5 | Design D0: High-Level System Design | Oct 2, 2026 | Complete | Defines the system modules, their interfaces, and primary owners. | D0 artifact inspected in the submission and the repository. | Instructor, advisor |
 | C6 | Design D1: Detailed Design Part 1 | Oct 8, 2026 | Complete | Defines storage, import, feature-extraction, and API contracts. | D1 artifact and diagrams inspected. | Instructor, advisor |
 | C7 | Design D2: Detailed Design Part 2 and Peer Review | Oct 14, 2026 | Complete | Closes the design with model and UI behavior, edge cases, and peer-review responses. | D2 and its peer-review section inspected; separate notes confirmed in the repository. | Instructor, advisor |
-| C8 | Task List, Milestones, Timeline, Effort Matrix | Oct 28, 2026 | Submitted | Establishes a consistent, resourced delivery baseline with owners and dates. | This PDF submitted; Tasklist.md in the repository root and plan sources in /Planning. | Instructor |
-| C9 | Requirements and Technical Specification | Oct 30, 2026 | Planned | Freezes the completed-game scope and measurable system contracts. | Requirements traced to D0–D2; live-scoring wording resolved; open ML decisions recorded. | Instructor, advisor |
-| C10 | Test and Validation Plan Draft | Nov 4, 2026 | Planned | Maps each requirement to fixtures, tests, metrics, and acceptance evidence. | Test cases reviewed for timing, resume, user isolation, model versions, and held-out evaluation. | Instructor |
-| C11 | Ethics review package | Nov 6, 2026 | Planned | Documents fair-play boundaries, data handling, and the limits of predicted probabilities. | Advisor reviews the completed-game-only policy, data provenance, and uncertainty wording. | Advisor |
-| F1 | Modeling protocol agreed (T1) | Nov 13, 2026 | Planned | Settles the data source, blunder label, pre-move feature boundary, and evaluation protocol. | Advisor reviews the T1 decision log, sample rows, and model-selection criteria. | Advisor, Nate |
-| C12 | Communication package | Nov 13, 2026 | Planned | Makes the project understandable through a short narrative and draft slides. | Nate checks the usability narrative, Braden checks modeling claims, advisor reviews. | Advisor |
-| C13 | Oral presentation rehearsal 1 | Nov 18, 2026 | Planned | Shows a coherent explanation of the design and delivery plan. | Timed rehearsal; feedback and assigned corrections recorded. | Advisor |
-| C14 | Oral presentation rehearsal 2 | Nov 25, 2026 | Planned | Shows that rehearsal feedback has been incorporated. | Repeat timed presentation; major feedback items closed. | Instructor, advisor |
-| C15 | Week 14 fall report | Nov 25, 2026 | Planned | Preserves the design baseline and reproduces the current planning tables. | All six components present, task IDs identical across tables, status updated. | Instructor, advisor |
+| C8 | Task List, Milestones, Timeline, Effort Matrix | Oct 28, 2026 | Complete | Establishes a consistent, resourced delivery baseline with owners and dates. | This PDF submitted; Tasklist.md in the repository root and plan sources in /Planning. | Instructor |
+| C9 | Requirements and Technical Specification | Oct 30, 2026 | Complete | Freezes the completed-game scope and measurable system contracts. | Requirements traced to D0–D2; live-scoring wording resolved; open ML decisions recorded. | Instructor, advisor |
+| C10 | Test and Validation Plan Draft | Nov 4, 2026 | Complete | Maps each requirement to fixtures, tests, metrics, and acceptance evidence. | Test cases reviewed for timing, resume, user isolation, model versions, and held-out evaluation. | Instructor |
+| C11 | Ethics review package | Nov 6, 2026 | Slipped | Documents fair-play boundaries, data handling, and the limits of predicted probabilities. | Advisor reviews the completed-game-only policy, data provenance, and uncertainty wording. | Advisor |
+| F1 | Modeling protocol agreed (T1) | Nov 13, 2026 | Complete | Settles the data source, blunder label, pre-move feature boundary, and evaluation protocol. | Advisor reviews the T1 decision log, sample rows, and model-selection criteria. | Advisor, Nate |
+| C12 | Communication package | Nov 13, 2026 | Complete | Makes the project understandable through a short narrative and draft slides. | Nate checks the usability narrative, Braden checks modeling claims, advisor reviews. | Advisor |
+| C13 | Oral presentation rehearsal 1 | Nov 18, 2026 | Complete | Shows a coherent explanation of the design and delivery plan. | Timed rehearsal; feedback and assigned corrections recorded. | Advisor |
+| C14 | Oral presentation rehearsal 2 | Nov 25, 2026 | Complete | Shows that rehearsal feedback has been incorporated. | Repeat timed presentation; major feedback items closed. | Instructor, advisor |
+| C15 | Week 14 fall report | Nov 25, 2026 | Complete | Preserves the design baseline and reproduces the current planning tables. | All six components present, task IDs identical across tables, status updated. | Instructor, advisor |
 | C16 | Project Advisor Assessments | Dec 8, 2026 | Planned | Gives the advisor evidence of fall design progress and readiness. | Evidence package sent Dec 4; advisor completes the assessment by Dec 8. | Advisor |
 | S1 | Startup and engine feasibility | Jan 22, 2027 | Planned | The app starts with authentication, configuration, and logging working, and fixed engine settings produce features on sample PGNs. | T2/T5 smoke tests pass; an early 20-game timing probe is recorded with hardware and engine settings. | Both members |
 | S2 | Storage and training-data baseline | Feb 5, 2027 | Planned | The database schema and a bounded training dataset support repeatable development. | Migrations apply cleanly on a fresh database; label samples, missing data, and split leakage audited. | Both members, advisor |

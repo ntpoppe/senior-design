@@ -1,6 +1,6 @@
 # Task List
 
-Project: Chess Blunder Predictor (Chess Blunder-Risk Analyzer in D0-D2).
+Project: Chess Blunder-Risk Analyzer.
 
 T1. Specify the Blunder-Risk Model training-data source, blunder label, prediction-time features, and evaluation criteria with the advisor - Owner: Braden Hayes.
 

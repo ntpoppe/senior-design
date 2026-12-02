@@ -56,11 +56,11 @@ There are two pieces of the system that would break the product if they were slo
 - How many recent games to import, or an uploaded PGN file in place of a username
 
 **Outputs.**
-- The import's status: running, interrupted, or done
+- The import's status: running, interrupted, failed, or done
 - How many games have been saved
 - The saved games and their moves
 
-**Approach.** Lichess sends the games newest first. Each game is checked to make sure it is finished, is standard chess, and has at least two moves. The game and all its moves are then saved together in one step, so a game is never half saved. If the import is interrupted, it is marked as interrupted. When the player resumes, we only ask Lichess for games older than the oldest one already saved.
+**Approach.** Lichess sends the games newest first. Each game is checked to make sure it is finished, is standard chess, and has at least two moves. The game and all its moves are then saved together in one step, so a game is never half saved. If none of the games are valid, the import is marked as failed. If the import is interrupted, it is marked as interrupted. When the player resumes, we only ask Lichess for games older than the oldest one already saved.
 
 **Complexity.** O(g × m), where g is the number of games and m is the number of moves per game. The work grows in a straight line.
 - At a realistic size of 50 games with about 80 moves each, that is about 4,000 moves to check and save, which takes well under a second. Most of the time is spent waiting on the download.
@@ -76,7 +76,7 @@ There are two pieces of the system that would break the product if they were slo
 | Situation | What happens |
 |---|---|
 | The username doesn't exist | The import is turned down before it starts. |
-| The player has no matching games | The import finishes with nothing saved. |
+| The player has no matching games | The import is marked failed and nothing is saved. |
 | A game was already saved | It is skipped. |
 | A game is still being played | It is skipped and never analyzed. |
 | The import gets interrupted | The player is told, and can resume later. |
@@ -163,7 +163,7 @@ All endpoints start with `/v1`. The user is identified by their sign-in session.
 
 - **Sends:** a .pgn file (required).
 - **Returns:** the import's ID, its status, how many games were read, and how many were skipped.
-- **Fails when:** the file isn't a PGN, the file is too large, or none of the games in it can be used.
+- **Fails when:** the file isn't a PGN or the file is too large. If none of the games in the file can be used, the import is created and marked failed.
 
 ### Check an import's progress
 

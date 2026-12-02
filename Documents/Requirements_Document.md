@@ -15,6 +15,7 @@ CS5001 Senior Design
 | 1.1 | 10/30/26 | Changes from our advisor review. Updated OQ-03 to compare linear regression against other model types. | Braden Hayes |
 | 1.2 | 12/1/26 | Added NFR-10 for the approved model-comparison target. | Braden Hayes, Nate Poppe |
 | 1.3 | 12/1/26 | File paths updated to the renamed repository folders. | Nate Poppe |
+| 1.4 | 12/1/26 | Added the failed import status to the Import glossary entry to match D2 Figure 2. | Nate Poppe |
 
 ## 2. Purpose and Scope
 
