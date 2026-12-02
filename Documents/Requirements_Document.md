@@ -13,6 +13,7 @@ CS5001 Senior Design
 | 0.2 | 10/29/26 | Redid priorities, since D2 had everything as Must. Moved REQ-03, REQ-05, REQ-06, REQ-08, REQ-15, and NFR-01 to Should. Dropped the "live risk score" wording from our project description (W-01). | Braden Hayes, Nate Poppe |
 | 1.0 | 10/30/26 | Added REQ-19 because CON-03 had no requirement behind it. No design changes since the Week 7 review. Peer review changes PR-01 and PR-02 are REQ-16 and REQ-17. | Braden Hayes |
 | 1.1 | 10/30/26 | Changes from our advisor review. Updated OQ-03 to compare linear regression against other model types. | Braden Hayes |
+| 1.2 | 12/1/26 | Added NFR-10 for the approved model-comparison target. | Braden Hayes, Nate Poppe |
 
 ## 2. Purpose and Scope
 
@@ -96,6 +97,7 @@ The reference machine mentioned below is the one described in NFR-03.
 | NFR-07 | Usability | At least 4 out of 5 first-time users, with no help, shall be able to sign in, import 10 games, and open a flagged move in Replay within 5 minutes. | Should | US-01, UC-01 | Demo |
 | NFR-08 | Reliability | If Stockfish crashes or times out on a position, only that position shall be affected. It is retried once and then marked as failed, and the rest of the game still gets scored. | Should | EC-13, D0 I5 | Test |
 | NFR-09 | Reliability | Every error path in D2 Figures 2 and 3 shall write a log line that names its import, game, and move. Logs rotate daily and are kept for 14 days, and the app keeps running with console-only logging if the disk fills up. | Could | D2 Logging, EC-34, EC-37 | Test |
+| NFR-10 | Model quality | Using the same held-out games and seeds 17, 42, and 73, the candidate model shall beat a constant guess on Brier score and log loss, and beat the blunder rate on average precision, in all 3 runs. | Should | Advisor review, OQ-03, OQ-04 | Test |
 
 ## 7. MoSCoW Summary
 
@@ -103,7 +105,7 @@ Must (11): REQ-01, REQ-02, REQ-04, REQ-07, REQ-09, REQ-10, REQ-11, REQ-12, REQ-1
 
 These make up our minimum working product. A player can sign in, import finished Lichess games without duplicates, get every move scored, see each game's riskiest moves with reasons, and get results within 180 seconds. Scores stay tied to model versions, and players can't see each other's data.
 
-Should (15): REQ-03, REQ-05, REQ-06, REQ-08, REQ-14, REQ-15, REQ-16, REQ-17, REQ-19, NFR-01, NFR-03, NFR-05, NFR-06, NFR-07, NFR-08
+Should (16): REQ-03, REQ-05, REQ-06, REQ-08, REQ-14, REQ-15, REQ-16, REQ-17, REQ-19, NFR-01, NFR-03, NFR-05, NFR-06, NFR-07, NFR-08, NFR-10
 
 Could (2): REQ-18, NFR-09. If we fall behind, these are the first things cut, which matches risk R5 in our project plan.
 
@@ -142,7 +144,7 @@ CON-01 through CON-04 come from our Week 3 constraints essay (`documents/design-
 | OQ-01 | What counts as a blunder (the evaluation drop cutoff)? | Braden Hayes | 11/13/26 |
 | OQ-02 | Where does our training data come from, and how do we split it? | Braden Hayes | 11/13/26 |
 | OQ-03 | Which model type do we use? We will compare a linear regression baseline against other types, such as logistic regression and tree-based models. | Braden Hayes | 11/13/26 |
-| OQ-04 | What accuracy or calibration does the model need to hit? Once agreed, it becomes a new NFR. | Braden Hayes | 11/13/26 |
+| OQ-04 | Resolved: the advisor-approved model target is NFR-10. | Braden Hayes | 11/13/26 |
 | OQ-05 | Can we find a search depth that meets the 180-second target on the reference machine? | Braden Hayes | 1/22/27 |
 | OQ-06 | Does the Lichess `until` option work the way resume needs it to? | Nate Poppe | 11/13/26 |
 | OQ-07 | Is running everything on one local machine with Docker okay for the expo demo? | Nate Poppe | 11/13/26 |

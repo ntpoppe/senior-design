@@ -15,8 +15,9 @@ We will test the app during implementation in spring 2027. Nate will lead testin
 | REQ-12, REQ-19, CON-03, CON-04 | Braden: Risk Explanation. Test factor rules, score labels, and whether factors are accurate chess advice. |
 | REQ-10, REQ-11, NFR-05, NFR-07 | Nate: User Interface. Test game order, replay, read speed, and first-time users. |
 | NFR-03, NFR-04, CON-01, CON-06 | Both: Deployment. Test install, 20-game timing, free tools, and licenses. |
+| REQ-18, NFR-09 | Nate: Patterns and Logging. Test pattern ranking and partial results, contextual error logs, and secret redaction. |
 
-REQ-18 (Patterns page) and NFR-09 (advanced logging) are deferred since they are Could features. The Won't items (W-01 to W-08) are not tested, such as live-game scores, a browser overlay, and chess.com imports. We test how our app uses Stockfish and the Lichess API, but not their internal behavior.
+The Could-feature test cases remain in the plan; if implementation falls behind, REQ-18 and NFR-09 are the first requirements cut. The Won't items (W-01 to W-08) are not tested, such as live-game scores, a browser overlay, and chess.com imports. We test how our app uses Stockfish and the Lichess API, but not their internal behavior.
 
 ## 2. Verification and validation strategy
 
@@ -24,7 +25,7 @@ We will verify each requirement by comparing results with known expected values.
 
 Five first-time users will test NFR-07 by signing in, importing 10 games, and opening a flagged move without help. Our advisor will review whether the scores and explanations make sense, and Braden will check that the factors are accurate for each position.
 
-For the model, we will compare a linear baseline with one other model on the same held-out games. The metrics are Brier score, log loss, and average precision. Each model runs three times with seeds 17, 42, and 73, and training and test games never overlap. The target (proposed NFR-10) needs advisor approval on Nov. 13.
+For the model, we will compare a linear baseline with one other model on the same held-out games. The metrics are Brier score, log loss, and average precision. Each model runs three times with seeds 17, 42, and 73, and training and test games never overlap. NFR-10 records the advisor-approved target: the candidate beats a constant guess on Brier score and log loss and beats the blunder rate on average precision in all 3 runs.
 
 | Layer | Approx. count | Coverage focus |
 |---|---|---|
@@ -92,6 +93,7 @@ Start each case with the setup in section 5. IDs match the Week 9 traceability m
 | TC-15 | Service down (REQ-15) | 1. Start the app without the model file. 2. Check status and try an import. 3. Repeat with a bad Stockfish path. | Status names what's down. The import is refused with a message naming it. | Not Run |
 | TC-16 | Stalled import (REQ-16) | 1. Set a running import's last save to 299 seconds ago, then 360. 2. Restart the app with an import still running. | Not touched at 299. Marked interrupted by 360 and after restart. Saved games kept. | Not Run |
 | TC-17 | Missing PGN data (REQ-17) | 1. Upload F-missing games with no clocks, no ratings, and no time control. | Games still scored. Filled-in values are flagged. | Not Run |
+| TC-18 | Player patterns (REQ-18) | 1. Seed pattern groups with fewer than 10 moves and several groups with 10 or more moves. 2. Call `GET /v1/patterns` while all imports are complete, then while one import is still running. | The response returns no more than 5 groups ordered by highest average risk, every group has at least 10 moves, and the partial flag is true while an import is running. | Not Run |
 | TC-19 | Score labels (REQ-19, CON-03) | 1. Check raw model outputs for F20. 2. Open Games and Replay and check every score. | Outputs are between 0 and 1. Every score says "estimated blunder risk" and Replay has the probability note. | Not Run |
 | TC-20 | Same results (NFR-01) | 1. Analyze F20 three times, clearing the cache and restarting between runs. | Best moves, evaluations, and scores match in all 3 runs. | Not Run |
 | TC-21-A | Own data (NFR-02) | 1. Seed games for A and B. 2. Sign in as each and list games. | Each player sees only their own games. | Not Run |
@@ -105,7 +107,8 @@ Start each case with the setup in section 5. IDs match the Week 9 traceability m
 | TC-25 | Sessions and secrets (NFR-06) | 1. Sign in and inspect the cookie. 2. Move the clock 7 days ahead. 3. Search the logs for cookies and keys. | Cookie is signed and HttpOnly and expires by 7 days. Zero secrets in the logs. | Not Run |
 | TC-26 | First-time users (NFR-07) | 1. Give each of five users only the task. 2. Time sign-in, a 10-game import, and opening a flagged move. | At least 4 of 5 finish unaided in 5 minutes or less. | Not Run |
 | TC-27 | Engine crash (NFR-08) | 1. Make the engine crash twice on one F20 position. | That position is retried once, then marked failed. Every other move is scored. | Not Run |
-| TC-35 | Model comparison (proposed NFR-10) | 1. Train the baseline and the candidate with seeds 17, 42, and 73. 2. Score the held-out games. | The candidate beats a constant guess on Brier score and log loss, and beats the blunder rate on average precision, in all 3 runs. | Not Run |
+| TC-28 | Error logging (NFR-09) | 1. Trigger the error paths in D2 Figures 2 and 3, including import, game, and move failures. 2. Inspect the log lines and search for cookies, sign-in tokens, keys, and other secret values. 3. Repeat with the log disk unavailable. | Every error line identifies the import, game, and move when applicable, has useful context, and contains no secrets. Logs rotate daily and remain available for 14 days. The app continues with console-only logging. | Not Run |
+| TC-35 | Model comparison (NFR-10) | 1. Train the baseline and the candidate with seeds 17, 42, and 73. 2. Score the held-out games. | The candidate beats a constant guess on Brier score and log loss, and beats the blunder rate on average precision, in all 3 runs. | Not Run |
 
 ## 5. Test environment
 
@@ -123,7 +126,7 @@ Before each round of tests, record the software versions, engine depth, model ve
 
 Mark a case Pass if every expected result is met. Mark it Fail if any result or time limit is missed, any data is lost, or one player can see another player's data. Use Blocked when something prevents the test from running and Not Run before the first attempt.
 
-The plan passes when all 49 cases pass and the advisor has approved the model target. The timing tests must pass in 3 of 3 runs. A failed, blocked, or unrun case keeps the plan from passing.
+The plan passes when all 51 cases pass. The timing tests must pass in 3 of 3 runs. A failed, blocked, or unrun case keeps the plan from passing.
 
 ## 7. Test schedule
 

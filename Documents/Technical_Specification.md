@@ -14,6 +14,7 @@ This document describes how we plan to build the system. It is based on version 
 | 0.2 | 10/30/26 | Added columns to the ImportJob table. Resuming (REQ-08) and recovering stuck imports (REQ-16) need the original request and the time of the last progress, and D1 didn't store them. Also gave each API failure case an HTTP status code. | Nate Poppe |
 | 1.0 | 10/30/26 | Added the "estimated blunder risk" label to the Replay page for REQ-19 and CON-03. | Braden Hayes |
 | 1.1 | 10/30/26 | Changes from our advisor review. The Model row of the technology stack now says we will compare linear regression against other model types. Updated to match Requirements Document 1.1. | Braden Hayes |
+| 1.2 | 12/1/26 | Rewrote the traceability matrix to use test-plan sub-case IDs, added NFR-10, and remapped CON-01 through CON-06 to their actual test cases. | Braden Hayes, Nate Poppe |
 
 ## 2. Architecture Summary
 
@@ -148,23 +149,21 @@ An import keeps the model version it started with (EC-15). Comparing a new versi
 
 ## 6. Traceability Matrix
 
-Test case IDs are the ones we plan to use in our Week 10 test plan.
-
 | Req ID | Description | Design Component (D0/D1/D2) | Status | Test Case |
 |---|---|---|---|---|
-| REQ-01 | Lichess sign-in | D2 Authentication; EC-26 to EC-29 | Designed | TC-01 |
-| REQ-02 | Import request checks | D0 I1; D1 POST /v1/imports; EC-01 | Designed | TC-02 |
+| REQ-01 | Lichess sign-in | D2 Authentication; EC-26 to EC-29 | Designed | TC-01-A, TC-01-B, TC-01-C |
+| REQ-02 | Import request checks | D0 I1; D1 POST /v1/imports; EC-01 | Designed | TC-02-A, TC-02-B, TC-02-C |
 | REQ-03 | Available game count | D2 summary endpoint | Designed | TC-03 |
-| REQ-04 | Finished games only | D1 A1; EC-05; D2 Figure 2 | Designed | TC-04 |
+| REQ-04 | Finished games only | D1 A1; EC-05; D2 Figure 2 | Designed | TC-04-A, TC-04-B, TC-04-C |
 | REQ-05 | PGN upload | D1 POST /v1/imports/pgn; EC-03 | Designed | TC-05 |
 | REQ-06 | Import progress | D1 GET /v1/imports/{id}; D2 Import page | Designed | TC-06 |
-| REQ-07 | No duplicate games | D1 Game unique index; EC-07 | Designed | TC-07 |
+| REQ-07 | No duplicate games | D1 Game unique index; EC-07 | Designed | TC-07-A, TC-07-B, TC-07-C |
 | REQ-08 | Resume interrupted imports | D0 I2; D1 A1; EC-04; D2 Figure 2 | Designed | TC-08 |
-| REQ-09 | Score each move | D0 Blunder-Risk Model; D2 predict; EC-10 | In progress | TC-09 |
-| REQ-10 | Top 3 moves per game | D2 Games page; D1 RiskScore index | Designed | TC-10 |
-| REQ-11 | Replay position and best move | D1 Move, MoveAnalysis; D2 Replay page | Designed | TC-11 |
-| REQ-12 | Short risk factors | D2 explain, RiskFactor; EC-18, EC-20 | Designed | TC-12 |
-| REQ-13 | Scores tied to model versions | D1 ModelVersion, RiskScore; EC-08 | Designed | TC-13 |
+| REQ-09 | Score each move | D0 Blunder-Risk Model; D2 predict; EC-10 | In progress | TC-09-A, TC-09-B, TC-09-C |
+| REQ-10 | Top 3 moves per game | D2 Games page; D1 RiskScore index | Designed | TC-10-A, TC-10-B, TC-10-C |
+| REQ-11 | Replay position and best move | D1 Move, MoveAnalysis; D2 Replay page | Designed | TC-11-A, TC-11-B, TC-11-C |
+| REQ-12 | Short risk factors | D2 explain, RiskFactor; EC-18, EC-20 | Designed | TC-12-A, TC-12-B, TC-12-C |
+| REQ-13 | Scores tied to model versions | D1 ModelVersion, RiskScore; EC-08 | Designed | TC-13-A, TC-13-B, TC-13-C |
 | REQ-14 | Compare model versions | D2 Model behavior step 6 | Designed | TC-14 |
 | REQ-15 | Engine and model status | D2 GET /v1/status; EC-17, EC-33 | Designed | TC-15 |
 | REQ-16 | Stuck import recovery | D2 PR-01; EC-38 | Designed | TC-16 |
@@ -172,20 +171,21 @@ Test case IDs are the ones we plan to use in our Week 10 test plan.
 | REQ-18 | Player patterns | D2 GET /v1/patterns; EC-19 | Designed | TC-18 |
 | REQ-19 | Score labeled as an estimate | D2 Replay page (label added here) | Planned | TC-19 |
 | NFR-01 | Same results every run | D1 A2 fixed depth; EC-11 | Designed | TC-20 |
-| NFR-02 | Player data isolation | D1 User to Game; D2 Authentication | Designed | TC-21 |
+| NFR-02 | Player data isolation | D1 User to Game; D2 Authentication | Designed | TC-21-A, TC-21-B, TC-21-C |
 | NFR-03 | Runs on a regular computer | D0 hardware section; EC-30 | In progress | TC-22 |
-| NFR-04 | 20 games in 180 seconds | D1 A2 parallel engines | In progress | TC-23 |
+| NFR-04 | 20 games in 180 seconds | D1 A2 parallel engines | In progress | TC-23-A, TC-23-B, TC-23-C |
 | NFR-05 | Fast read requests | D1 Game and RiskScore indexes | Designed | TC-24 |
 | NFR-06 | Session and secret handling | D2 Authentication, Logging; EC-36 | Designed | TC-25 |
 | NFR-07 | First-time user task | D2 UI pages | Designed | TC-26 |
 | NFR-08 | Engine failure isolated | D0 I5; EC-13; D2 Figure 3 | Designed | TC-27 |
 | NFR-09 | Error logging | D2 Logging; EC-34, EC-37 | Designed | TC-28 |
-| CON-01 | No budget | D0 decision log | Designed | TC-29 |
-| CON-02 | Finished games only | D0 data flow; D1 A1 | Designed | TC-30 |
-| CON-03 | Score is a probability | D0 decision log; Replay label | Planned | TC-31 |
-| CON-04 | Chess judgment from Braden | D0 component owners | Designed | TC-32 |
-| CON-05 | Lichess rate limits | D0 I2; D1 A1 | Designed | TC-33 |
-| CON-06 | GPL-3.0 libraries | D1 build vs. reuse table | Designed | TC-34 |
+| NFR-10 | Approved model-comparison target | Model evaluation on held-out games | Designed | TC-35 |
+| CON-01 | No budget | D0 decision log | Designed | TC-22 |
+| CON-02 | Finished games only | D0 data flow; D1 A1 | Designed | TC-04-B |
+| CON-03 | Score is a probability | D0 decision log; Replay label | Planned | TC-19 |
+| CON-04 | Chess judgment from Braden | D0 component owners | Designed | TC-12-A |
+| CON-05 | Lichess rate limits | D0 I2; D1 A1 | Designed | TC-08 |
+| CON-06 | GPL-3.0 libraries | D1 build vs. reuse table | Designed | TC-22 |
 
 There are no orphaned rows. REQ-19 and CON-03 had no design element in D0 through D2, so we added the label in Section 3.6. REQ-09 is in progress until the model type is chosen, and NFR-03 and NFR-04 are in progress until we time the system.
 
