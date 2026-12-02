@@ -176,19 +176,26 @@ All 35 requirements and constraints map to a component and to at least one test 
 
 ### Readiness
 
-The part of the design we are least sure about is the Blunder-Risk Model. We haven't picked a training dataset or a model type yet (OQ-03, T4). We also don't know yet if a candidate model can beat the baseline and give probabilities that are well calibrated (NFR-10, CON-03).
+There are two parts of the design we are least sure about: the Blunder-Risk Model and the risk explanations.
 
-Here is how we plan to find out:
+The first is the Blunder-Risk Model. We haven't picked a training dataset or a model type yet (OQ-03, T4). We also don't know yet if a candidate model can beat the baseline and give probabilities that are well calibrated (NFR-10, CON-03). Here is how we plan to find out:
 
 - Braden works out the training data source, the blunder label, the features, and how we will evaluate the model.
 - We start with a linear regression baseline, then compare it to at least one other model type on the same held-out games and seeds. We also check calibration (T7, NFR-10). We want a candidate model by Feb 19, 2027 (S3).
 - The Project Plan tracks this as risk R2.
 
+The second is the risk explanations. Each move gets a score and a few short risk factors, but nobody outside the team has seen them yet, so we don't know if players will find them clear. Here is how we plan to find out:
+
+- Our advisor reviews whether the scores and explanations make sense, and Braden checks that the risk factors match what the model uses.
+- A few first-time users go through the app without help (NFR-07, TC-26). We will ask them what the risk factors meant to them and reword anything that confused them.
+
 ---
 
 ## 5. ABET Concerns Essay
 
-We have no budget, so we use free tools, run everything on our own computers, and keep the model small enough to run on a regular CPU (CON-01). The tool only reviews finished games, since Lichess and chess.com ban engine help in rated games (CON-02), and every score is shown as a probability, not a verdict (CON-03). On the legal side, Lichess only allows one request at a time (CON-05), and Stockfish and python-chess are both GPL-3.0, so we plan to release our code under GPL-3.0-or-later (CON-06). For privacy, the Ethics Statement proposes an import notice with an unchecked consent box, no stored OAuth tokens, deletion on request or within 30 days of the final demo, and a 404 if someone tries to read another player's data (NFR-02, NFR-06). The essay also covers a professional limit: explaining risk well depends on Braden's chess knowledge (CON-04).
+Our project has a few real limits that shaped the design. We have no budget, so we use free tools and run everything on our own computers, which means the model has to stay small enough for a regular CPU (CON-01). Lichess and chess.com ban engine help in rated games, so our tool only looks at games that are already finished (CON-02). Since the model can be wrong, we show every score as a probability and not a verdict (CON-03). We also have a few legal limits. Lichess only lets us make one request at a time (CON-05), and Stockfish and python-chess are both GPL-3.0, so we plan to release our code under GPL-3.0-or-later (CON-06). For privacy, our Ethics Statement says players get an import notice with a consent box that starts unchecked. We don't store OAuth tokens, we delete data on request or within 30 days of the final demo, and no one can read another player's data (NFR-02, NFR-06). Finally, explaining risk well depends on Braden's chess knowledge, so that is a limit on the project too (CON-04).
+
+You can read the full write-ups here:
 
 - [Design Constraints Essay](Documents/Design_Constraints_Essay.md)
 - [Ethics Statement](Ethics_Statement.md)
@@ -204,11 +211,17 @@ We have no budget, so we use free tools, run everything on our own computers, an
 
 ## 7. Self-Assessment Essays
 
-<!-- TODO: add the essays to the repo, e.g. Essays/Poppe_Self_Assessment.md and Essays/Hayes_Self_Assessment.md.
-     These are the public self-assessment essays, NOT the peer-rating form (that one is never committed). -->
+### 7.1 Nate Poppe
 
-- [Nate Poppe](Essays/Poppe_Self_Assessment.md)
-- [Braden Hayes](Essays/Hayes_Self_Assessment.md)
+This semester I got better at writing things down clearly for other people. At the start I wrote documents the way I would explain them to myself, and a lot of it only made sense to me. Working with Braden and getting feedback made me explain my choices, define my terms, and put the same thing in the same words everywhere. I also learned how to turn a rough idea into diagrams and tables that someone else could build from. It took a lot of rewriting, but our documents are much easier to follow now than the first drafts. I also got better at planning my time. I had 15 credits and a 24 hour per week co-op so I had to plan my time a lot better for this.
+
+I am proud of how we each took the components we were interested in and then worked together to make them fit. I took the frontend, backend, and database side, and Braden took the machine learning side. We did a lot of knowledge sharing back and forth, because neither of us knew the other half well. We had to figure out together how the app side and the ML side would connect, like what the import hands to the model and what the results look like when they come back for the interface to show. It was a good way to learn about each other's parts while still owning our own. Something I would do differently is work together on the ML side a lot earlier. Because I was focused on the app side, I mostly left the model to Braden, and many of the open questions were about the model, like the training data and which model type to use. If we had talked through those together from the start, I think we would have settled them sooner and I would understand that half better.
+
+The least certain part of the design is whether players will understand the risk explanations. Each move gets a score and a few short risk factors, but we have not shown them to anyone yet. Our plan is to have our advisor review them and to have five first-time users try the app (NFR-07), and I expect that feedback to change how the explanations are worded and shown.
+
+### 7.2 Braden Hayes
+
+`TODO`
 
 ---
 
@@ -235,24 +248,25 @@ We have no budget, so we use free tools, run everything on our own computers, an
 
 ### 10.1 References
 
-These are the outside sources the repo cites or uses. We haven't cited any papers yet, and we haven't chosen a training dataset (OQ-03, T4).
+[1] Lichess API documentation, https://lichess.org/api
 
-1. Lichess API documentation, https://lichess.org/api
-2. Lichess terms of service, https://lichess.org/terms-of-service
-3. Lichess open database, https://database.lichess.org/
-4. Stockfish, https://stockfishchess.org and https://github.com/official-stockfish/Stockfish
-5. python-chess, https://python-chess.readthedocs.io and https://github.com/niklasf/python-chess
-6. FastAPI, https://fastapi.tiangolo.com
-7. Pydantic, https://docs.pydantic.dev
-8. SQLAlchemy, https://www.sqlalchemy.org
-9. Alembic, https://alembic.sqlalchemy.org
-10. Authlib, https://authlib.org
-11. PostgreSQL, https://www.postgresql.org
-12. Angular, https://angular.dev
-13. TypeScript, https://www.typescriptlang.org
-14. Docker Compose, https://docs.docker.com/compose/
-15. ACM Code of Ethics and Professional Conduct, https://www.acm.org/code-of-ethics
-16. SPDX License List, https://spdx.org/licenses/ and GNU license list, https://www.gnu.org/licenses/license-list.html
+[2] Lichess open database, https://database.lichess.org/
+
+[3] Stockfish, https://stockfishchess.org and https://github.com/official-stockfish/Stockfish
+
+[4] python-chess, https://python-chess.readthedocs.io and https://github.com/niklasf/python-chess
+
+[5] FastAPI, https://fastapi.tiangolo.com
+
+[6] Pydantic, https://docs.pydantic.dev
+
+[7] SQLAlchemy, https://www.sqlalchemy.org
+
+[8] PostgreSQL, https://www.postgresql.org
+
+[9] Angular, https://angular.dev
+
+[10] TypeScript, https://www.typescriptlang.org
 
 ### 10.2 Repository Links
 
@@ -262,4 +276,7 @@ These are the outside sources the repo cites or uses. We haven't cited any paper
 
 ### 10.3 Evidence of Effort
 
-TODO
+Our weekly work, decisions, and hours are recorded in our design notebooks:
+
+- [Nate Poppe's design notebook](Notebooks/Poppe_Notebook.md)
+- [Braden Hayes's design notebook](Notebooks/Hayes_Notebook.md)
