@@ -74,7 +74,7 @@ Course material: Task timeline and effort matrix.
 - **Worked on:** Wrote the Project Plan with Braden. It has the task list (T1 to T14), milestones, a timeline with a 20% buffer, the effort matrix, a work breakdown structure, and a risk register. In total there are 14 tasks, 25 milestones, 8 risks, and 8 availability constraints. The effort matrix uses an optimistic, most likely, and pessimistic estimate for each task. The base total is 204.7 hours, and 99.4 of those are mine (119.3 with the 20% contingency).
 - **Decisions:** We split the tasks by component ownership, and I own T2, T3, T6, T8, T10, T12, and T14. Each of us carries one critical path. We capped project time at 12 hours per week each. Every task has a 20% buffer, and every milestone has a protected block just for fixes. To even out the load, I take up to 3 hours of Braden's test execution work on T13.
 - **Hours:** 4
-- **Blocked by:** Course load and co-op. I have 15 credits plus a 20 hour per week co-op.
+- **Blocked by:** Course load and co-op. I have 15 credits plus a 24 hour per week co-op.
 
 ## Week 9
 
